@@ -26,7 +26,7 @@ This repo is meant to show what I built and how it works to give a conceptual un
 | [`images/`](images) | Photos |
 | [`docs/`](docs) | [Video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) and video examples |
 
-## Listen
+## Examples
 
 All examples were recorded without post-processing. Everything you hear comes straight out of the instrument.
 
@@ -80,7 +80,7 @@ Both microphones are condensers and need 48 V phantom power from the interface.
 
 The loudspeaker is screwed into a 3D-printed mount: [`speaker-mount_v3.3mf`](hardware/3d-print/speaker-mount_v3.3mf). I found the geometry step by step over several prints.
 
-EVA foam on the outside of the mount holds it in the bell. This needs no permanent changes to the saxophone, does not damage it, and the springy foam lets the mount fit tenor saxophones from different manufacturers.
+EVA foam on the outside of the mount is used to hold it in the bell and protect the instrument.that way no permanent changes to the saxophone are needed and the instrument is not damaged. Further the springy foam lets the mount fit tenor saxophones from different manufacturers.
 
 ### Module 2: Microphones
 
@@ -136,10 +136,10 @@ All messages are sent on MIDI channel 1:
 | Button 5 | D6 | CC 8 | Momentary |
 | Buttons 1 + 5 held | | CC 1–4 | Pairing mode |
 
-The following four points are where it differs from a standard motion controller.
+The following points show parts of the code integral to the instrument's function.
 
-### 1. Movement only counts while a button is held
-
+### Important Parts of Code
+#### 1. Sending MIDI data only when Button is pressed
 Orientation sensors drift, and a saxophonist moves all the time. So the controller does not send absolute angles. Think of a slider: holding button 1 grabs it, moving the saxophone shifts it, and letting go leaves it where it is. You can cue an ensemble with the instrument without changing an effect.
 
 ```cpp
@@ -152,25 +152,48 @@ if (b1state) {            // button 1 is held: move the slider
 
 This is shown for pitch. Roll and yaw work the same way.
 
-`getMIDICCValue()` turns the movement since the button press into a new MIDI value. It takes four inputs:
+#### 2. Sending Relative-based MIDI data
+One of the most important functions is `getMIDICCValue()`. This function is used to calculate the CC-Value to send when button 1 is pressed.
+It takes float sensor_data, float current_sensor_value, int last_ccX_value, float cc_range as input parameters. 
 
-| Parameter | In the code above | Meaning |
-|---|---|---|
-| `sensor_data` | `ypr.pitch` | The angle right now, in degrees |
-| `current_sensor_value` | `current_pitch_value` | The starting angle: where the saxophone was when button 1 was pressed. It stays fixed while the button is held. |
-| `last_ccX_value` | `last_cc1_value` | The MIDI value (0–127) where the slider was last left |
-| `cc_range` | `CC1_RANGE` | How sensitive the axis is (see [point 3](#3-small-movements-adjustable-per-axis)) |
+| Parameter | Value |
+|---|---|
+|sensor_data|the current sensor angle value in degrees.|
+|current_sensor_value|the current sensor value when button 1 was pressed|
+|last_ccX_value|the last sent MIDI-CC-Value|
+|float cc_range|the movement range in degrees representing MIDI 0 to 127 |
 
-The function then works in four steps:
+```cpp
+int getMIDICCValue(float sensor_data, float current_sensor_value, int last_ccX_value, float cc_range) {
+  // 1. Calculate the raw angular difference
+  float angle_diff = sensor_data - current_sensor_value;
 
-1. Subtract the starting angle from the current angle. The result is the movement, `angle_diff`.
-2. Correct `angle_diff` if it crossed ±180° (see [point 2](#2-no-jumps-at-180)).
-3. Ignore the first 0.1° of movement, so that sensor noise does not send messages.
-4. Convert the movement to MIDI steps, add them to the last value and keep the result between 0 and 127.
+  // 2. Fix the 0-360 wrap-around
+  if (angle_diff > 180.0f) angle_diff -= 360.0f;
+  else if (angle_diff < -180.0f) angle_diff += 360.0f;
+
+  // 3. Apply Deadzone
+  if (angle_diff > DEADZONE_DEGREES) angle_diff -= DEADZONE_DEGREES;
+  else if (angle_diff < -DEADZONE_DEGREES) angle_diff += DEADZONE_DEGREES;
+  else angle_diff = 0.0f;
+
+  // 4. Map to MIDI CC using float math
+  float range_half = cc_range / 2.0f;
+  float cc_change = (angle_diff / range_half) * 127.0f;
+  
+  int new_cc_value = round(last_ccX_value + cc_change);
+  return constrain(new_cc_value, 0, 127);
+}
+```
+First the function calculates the relative angle difference `angle_diff`.
+In the second step, `angle_diff` is processed to avoid a zero-crossing (see 3.).
+The third step applies a deadzone. This filters minor movements and can be adjusted in the constants at the top of the code.
+Lastly, the calculated `angle_diff` is mapped to a CC-value. The `cc_range` is halved because it measures the angle from -127 to plus 127 (see 4.). The rounded relative value is added to the last sent cc value.
+Outside of the function, `last_ccX_value` is updated.
 
 **Example:** the slider was left at 40. You press button 1 and tilt the saxophone by 5°. With `CC1_RANGE = 25` that adds 50 steps, so the controller sends 90.
 
-### 2. No jumps at ±180°
+#### 3. No jumps at ±180°
 
 The sensor reports angles from −180° to 180°. Turn past the end and the reading jumps to the other side, although the saxophone has barely moved. Without a correction, the MIDI value would jump too.
 
@@ -191,7 +214,7 @@ A difference of more than 180° means that the reading jumped. Adding or subtrac
 | `angle_diff` before the correction | −175° − 175° = −350° |
 | `angle_diff` after the correction | −350° + 360° = **10°** |
 
-### 3. Small movements, adjustable per axis
+#### 4. Adjustable range
 
 Large movements get in the way of playing, so each axis has its own range. Half of `CC_RANGE` takes a value from 0 to 127:
 
@@ -203,7 +226,7 @@ Large movements get in the way of playing, so each axis has its own range. Half 
 
 You can also limit the range of a mapping in Ableton Live instead of changing the firmware.
 
-### 4. Pairing mode for MIDI mapping
+#### 5. Pairing mode for MIDI mapping
 
 Moving the saxophone changes all three axes at once, so MIDI mapping in Ableton Live cannot tell which one you mean. While buttons 1 and 5 are held together, the controller sends CC 1, 2, 3 and 4 one after the other, one per second. Select a parameter in mapping mode and wait for the CC you want. Normal operation resumes half a second after both buttons are released.
 
@@ -227,7 +250,7 @@ The software is part of the instrument, not just a way to test it: it shapes bot
 
 ![Max patch that receives the MIDI data of the controller](software/max/reedmotion_patch.jpg)
 
-[`ReedMotion1.maxpat`](software/max/ReedMotion1.maxpat) (above) is the starting point for your own patches. It receives the controller's MIDI data and splits it by CC number. The three outlets on the left are the axes, shown as two sliders and a dial. Roll and yaw are inverted with `127 - $i1`. The other five are the buttons. CC 1 to 5 are passed on to a MIDI port, here `to Max 1`. Choose one that exists on your system.
+[`ReedMotion1.maxpat`](software/max/ReedMotion1.maxpat) (above) was the first Max patch I wrote for this Instrument. It receives and visualizes the controller's MIDI data, splitting it by CC number. The three outlets on the left are the axes, shown as two sliders and a dial. Roll and yaw are inverted with `127 - $i1`. The other five are the buttons. 
 
 | Patch | Contents |
 |---|---|
@@ -271,7 +294,7 @@ The sets use the plug-ins Valhalla Supermassive, TDR Nova and D16 Frontier. Fron
 
 ## Experiments and thesis
 
-> Julian Brandhofer: *Das augmentierte Tenorsaxophon als künstlerisch musikalische Praxis im Experimentalsystem – Friktionen zwischen Theorie und Praxis*. Master's thesis, Hochschule für Musik Karlsruhe, winter semester 2026/27 (in German). The PDF will be added here once the final version is available.
+> Julian Brandhofer: *Das augmentierte Tenorsaxophon als künstlerisch musikalische Praxis im Experimentalsystem – Friktionen zwischen Theorie und Praxis*. Master's thesis, Hochschule für Musik Karlsruhe, winter semester 2026/27 (in German). 
 
 The thesis asks how such an instrument, and the artistic practice around it, can be described without the description restricting it. Its starting point is Hans-Jörg Rheinberger's *experimental system*, in which vagueness is not a flaw but what drives research.
 
@@ -289,19 +312,6 @@ I explored the finished modules in eight experiments. Each was a session of sett
 | 8 | Loudspeaker, instrument microphone, controller, Ableton Live | Strong reverb becomes a pedal effect if playback is muted while recording. | – |
 
 Two more recordings were made for a presentation in October 2026: [1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_1), [2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_2). All videos are working recordings, trimmed and reduced in size. You can watch them all on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) or download larger versions from the [release *Experiment videos*](../../releases/tag/experiment-videos).
-
-**What this means for the thesis.** Rheinberger's experiments need a stable environment, so that differences become visible. In my experiments, little stayed stable apart from the computer, interface and amplifier and the places I worked in. My own aesthetic decisions changed from session to session, and they shaped everything else. Experiment 1 shows this well: at first, the saxophone with only a loudspeaker did not feel like an augmented instrument to me. Later, while preparing a talk, it did.
-
-Forcing stability would have restricted the artistic work. The thesis therefore replaces it with *transferability*, a criterion from the OECD's Frascati Manual: experiments do not have to be repeatable in identical form, but the knowledge gained from them must be transferable to other people, instruments and works.
-
-This repository follows the same idea. You do not need to copy my instrument exactly. Take what is useful and make it your own.
-
-## Known limitations
-
-- With the loudspeaker in the bell, low B and B♭ do not speak, and the intonation of the low notes changes.
-- The loudspeaker has little bass. One idea is to send the low end to a PA, since low frequencies are hard to locate by ear.
-- The thumb position is unfamiliar and makes playing harder at first.
-- Setting up takes much longer than with an ordinary saxophone.
 
 ## License
 
