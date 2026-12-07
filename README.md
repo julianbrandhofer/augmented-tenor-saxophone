@@ -1,12 +1,30 @@
 # Augmented Tenor Saxophone
 
-A tenor saxophone extended with a loudspeaker in the bell, two microphones and a motion-sensing MIDI controller at the thumb hook.
+**A tenor saxophone extended with a loudspeaker in the bell, two microphones and a motion-sensing MIDI controller at the thumb hook.**
 
 <p align="center"><img src="images/sax_lower_half.jpg" width="320" alt="Tenor saxophone with a loudspeaker in the bell and a gooseneck microphone"> <img src="images/sensor_wide.jpg" width="320" alt="MIDI controller on a brass plate at the thumb hook of the saxophone"></p>
 
-This repository documents the instrument I developed for my master's thesis in music informatics at the Hochschule für Musik Karlsruhe. It is meant to show what I built and how it works, so that you can rebuild the concept and adapt it to your own instrument, hand and music. It is not a step-by-step kit.
+This is the documentation of the augmented tenor saxophone I've developed for my master's thesis in music informatics at the Hochschule für Musik Karlsruhe.
+It consists of three different modules (see below) to allow for artistic exploration and reproducibility of actions.  
+This repo is meant to show what I built and how it works to give a conceptual understanding of the instrument. It is not a step-by-step guide.
 
-**Contents:** [Listen](#listen) · [Overview](#overview) · [Background](#background) · [Hardware](#hardware) · [Firmware](#firmware) · [Max and Ableton files](#max-and-ableton-files) · [Experiments and thesis](#experiments-and-thesis) · [Known limitations](#known-limitations) · [License](#license)
+**Contents:** 
+[Listen](#listen)
+[Overview](#overview)
+[Background](#background)
+[Hardware](#hardware)
+[Firmware](#firmware)
+[Max and Ableton files](#max-and-ableton-files)
+[Experiments and thesis](#experiments-and-thesis)
+[Known limitations](#known-limitations) · [License](#license)
+
+| Folder | Contents |
+|---|---|
+| [`hardware/`](hardware) | Parts list, schematics, 3D-printed speaker mount |
+| [`firmware/`](firmware) | Arduino code for the MIDI controller |
+| [`software/`](software) | Max patches, Max for Live devices and Ableton Live sets |
+| [`images/`](images) | Photos |
+| [`docs/`](docs) | [Video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) and video examples |
 
 ## Listen
 
@@ -24,19 +42,11 @@ All examples were recorded without post-processing. Everything you hear comes st
 | **Two microphones** | A gooseneck microphone and a contact microphone pick up the instrument. Their position decides how much feedback builds up with the loudspeaker. |
 | **MIDI controller at the thumb hook ("ReedMotion")** | Five buttons and an orientation sensor. Hold a button and move the saxophone to control effects without letting go of the instrument. |
 
-None of these modules is new on its own. What makes the instrument is how they interact: feedback between microphones and loudspeaker invites open exploration, while the controller makes movements deliberate and repeatable.
-
-| Folder | Contents |
-|---|---|
-| [`hardware/`](hardware) | Parts list, schematics, 3D-printed speaker mount |
-| [`firmware/`](firmware) | Arduino code for the MIDI controller |
-| [`software/`](software) | Max patches, Max for Live devices and Ableton Live sets |
-| [`images/`](images) | Photos |
-| [`docs/`](docs) | [Video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) and video examples |
+None of these modules is new on its own. What makes the instrument unique is how they interact: feedback between microphones and loudspeaker invites open exploration, while the controller makes movements deliberate and repeatable.
 
 ## Background
 
-Two things started this project. One was a conversation about *analogue discovery*: the path from trying things out, at random or systematically, to an action you can repeat on the instrument. The other was a concert with live electronics where I constantly had to switch between saxophone and MIDI controller, while the sound came from loudspeakers far away from me.
+Coming from a background in engineering and electronic music, this artistic project is based on personal conversations and experiences as a performer. Such as conversations about the topic of  *analogue discovery* (the path from trying things out, at random or systematically, to an action you can repeat on the instrument) or personal experiences at concerts with live electronics where I constantly had to switch between saxophone and MIDI controller, while the sound came from loudspeakers far away from me.
 
 That led to three goals:
 
