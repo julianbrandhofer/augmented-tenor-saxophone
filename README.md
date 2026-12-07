@@ -7,6 +7,7 @@
 This is the documentation of the augmented tenor saxophone I've developed for my master's thesis in music informatics at the Hochschule für Musik Karlsruhe.
 It consists of three different modules (see below) to allow for artistic exploration and reproducibility of actions.  
 This repo is meant to show what I built and how it works to give a conceptual understanding of the instrument. It is not a step-by-step guide.
+For more information about the theoretical background, see [Experiments and thesis](#experiments-and-thesis).
 
 **Contents:**   
 [Listen](#listen)
