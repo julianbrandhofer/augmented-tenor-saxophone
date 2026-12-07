@@ -272,28 +272,13 @@ The sets are in [`software/ableton/ReedMotion Project`](software/ableton/ReedMot
 - **`ReedMotion_Speaker+Mic.als`** uses loudspeaker and microphone without the controller: a plain delay and a version with pitch shifting.
 - **`ReedMotion_All-Modules.als`** adds the controller:
 
-| Group | Control | Effect |
-|---|---|---|
-| Reverb, simple | Pitch (CC 1) | Level sent into the effect |
-| Reverb, complex | Pitch (CC 1) | Level sent into the effect and filter frequency |
-| | Yaw (CC 3) | Pitch shift |
-| | Button 2 (CC 5) | Pitch shift on/off |
-| Pedal | Button 2 (CC 5) | Switches between recording into the reverb and playing it back, which avoids feedback |
-| | Pitch (CC 1) | Reverb mix |
-| | Button 3 (CC 6) | Clears the reverb |
-| Chords | Pitch (CC 1) | Raises the intervals by a semitone, for example from a minor to a major third |
-
-`Chords` is switched off in the saved set, so turn the device on to use it. In both reverb groups, the reverb is created by `Open_Delay`.
-
-The sets use the plug-ins Valhalla Supermassive, TDR Nova and D16 Frontier. Frontier is the limiter that protects the loudspeaker. If you do not have it, put another limiter on the main track before you turn up the amplifier.
-
 ## Experiments and thesis
 
 > Julian Brandhofer: *Das augmentierte Tenorsaxophon als künstlerisch musikalische Praxis im Experimentalsystem – Friktionen zwischen Theorie und Praxis*. Master's thesis, Hochschule für Musik Karlsruhe, winter semester 2026/27 (in German). 
 
 The thesis asks how such an instrument, and the artistic practice around it, can be described without the description restricting it. Its starting point is Hans-Jörg Rheinberger's *experimental system*, in which vagueness is not a flaw but what drives research.
 
-I explored the finished modules in eight experiments. Each was a session of setting up, playing and listening, documented in a research diary and with audio and video recordings. The order did not follow a strict plan. Some experiments built on the one before, others came from simply wanting to try something.
+I explored the finished modules in eight experiments. Each was a session of setting up, playing and listening, documented in a research diary and with audio and video recordings. The order did not follow a strict plan. Some experiments built on the one before; others came from simply wanting to try something.
 
 The recordings made during the experimentation process, as well as two more recordings made for a presentation in October 2026: [1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_1), [2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_2) can be watched on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/). All videos are working recordings, trimmed and reduced in size. Download larger versions from the [release *Experiment videos*](../../releases/tag/experiment-videos).
 
