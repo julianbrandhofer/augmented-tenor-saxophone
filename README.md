@@ -8,16 +8,16 @@ This is the documentation of the augmented tenor saxophone I've developed for my
 It consists of three different modules (see below) to allow for artistic exploration and reproducibility of actions.  
 This repo is meant to show what I built and how it works to give a conceptual understanding of the instrument. It is not a step-by-step guide.
 
-**Contents:** 
-[Listen](#listen)  
-[Overview](#overview)  
-[Background](#background)  
-[Hardware](#hardware)  
-[Firmware](#firmware)  
-[Max and Ableton files](#max-and-ableton-files)  
-[Experiments and thesis](#experiments-and-thesis)  
-[Known limitations](#known-limitations)  
-[License](#license)  
+**Contents:**   
+[Listen](#listen)
+[Overview](#overview)
+[Background](#background)
+[Hardware](#hardware)
+[Firmware](#firmware)
+[Max and Ableton files](#max-and-ableton-files)
+[Experiments and thesis](#experiments-and-thesis)
+[Known limitations](#known-limitations)
+[License](#license)
 
 | Folder | Contents |
 |---|---|
