@@ -31,6 +31,7 @@ This repo is meant to show what I built and how it works to give a conceptual un
 
 All examples were recorded without post-processing. Everything you hear comes straight out of the instrument.
 All Examples and experiments can be found on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/)
+ 
  [![Video: all modules](docs/media/all-modules.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#all-modules) 
 
 ## Overview
