@@ -14,7 +14,7 @@ All examples were recorded without post-processing. Everything you hear comes st
 
 | All modules | Noise | Reverb | Chords |
 |:---:|:---:|:---:|:---:|
-| [![Video: all modules](media/all-modules.jpg)](media/all-modules.mp4) | [![Video: noise](media/noise.jpg)](media/noise.mp4) | [![Video: reverb](media/reverb.jpg)](media/reverb.mp4) | [![Video: chords](media/chords.jpg)](media/chords.mp4) |
+| [![Video: all modules](docs/media/all-modules.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#all-modules) | [![Video: noise](docs/media/noise.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#noise) | [![Video: reverb](docs/media/reverb.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#reverb) | [![Video: chords](docs/media/chords.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#chords) |
 
 ## Overview
 
@@ -31,7 +31,8 @@ None of these modules is new on its own. What makes the instrument is how they i
 | [`hardware/`](hardware) | Parts list, schematics, 3D-printed speaker mount |
 | [`firmware/`](firmware) | Arduino code for the MIDI controller |
 | [`software/`](software) | Max patches, Max for Live devices and Ableton Live sets |
-| [`images/`](images), [`media/`](media) | Photos and video examples |
+| [`images/`](images) | Photos |
+| [`docs/`](docs) | [Video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) and video examples |
 
 ## Background
 
@@ -268,16 +269,16 @@ I explored the finished modules in eight experiments. Each was a session of sett
 
 | # | Setup | What I found | Videos |
 |:---:|---|---|---|
-| 1 | Loudspeaker, Max | Fingerings change the overtones of the loudspeaker sound, especially with noise. Recorded saxophone sounds very natural, for example for playing a canon with yourself. | [1.1](../../releases/download/experiment-videos/E1_1.mp4) [1.2](../../releases/download/experiment-videos/E1_2.mp4) [1.3](../../releases/download/experiment-videos/E1_3.mp4) [1.4](../../releases/download/experiment-videos/E1_4.mp4) |
-| 2 | Loudspeaker, instrument microphone, Max | A delay sounds like natural reverb and feels great to play, but feedback is hard to control. Filters help. | [2.1](../../releases/download/experiment-videos/E2_1.mp4) [2.2](../../releases/download/experiment-videos/E2_2.mp4) [2.3](../../releases/download/experiment-videos/E2_3.mp4) [2.4](../../releases/download/experiment-videos/E2_4.mp4) |
+| 1 | Loudspeaker, Max | Fingerings change the overtones of the loudspeaker sound, especially with noise. Recorded saxophone sounds very natural, for example for playing a canon with yourself. | [1.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_1) [1.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_2) [1.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_3) [1.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_4) |
+| 2 | Loudspeaker, instrument microphone, Max | A delay sounds like natural reverb and feels great to play, but feedback is hard to control. Filters help. | [2.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_1) [2.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_2) [2.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_3) [2.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_4) |
 | 3 | Loudspeaker, contact microphone, Max | Feedback is much easier to control, but the sound is less natural. | – |
 | 4 | Loudspeaker, instrument microphone, controller, Max | Motion control works, with smaller angles than expected. Controlling only volume is boring. Angle jumps had to be fixed in the firmware. | – |
-| 5 | All modules, Ableton Live | Trying out ideas is much faster. The controller needs a pairing mode. | [5.1](../../releases/download/experiment-videos/E5_1.mp4) [5.2](../../releases/download/experiment-videos/E5_2.mp4) [5.3](../../releases/download/experiment-videos/E5_3.mp4) [5.4](../../releases/download/experiment-videos/E5_4.mp4) [5.5](../../releases/download/experiment-videos/E5_5.mp4) [5.6](../../releases/download/experiment-videos/E5_6.mp4) |
+| 5 | All modules, Ableton Live | Trying out ideas is much faster. The controller needs a pairing mode. | [5.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_1) [5.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_2) [5.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_3) [5.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_4) [5.5](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_5) [5.6](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_6) |
 | 6 | Loudspeaker, instrument microphone, in-ear monitor | With in-ear monitoring, the recording and my own playing are hard to tell apart. Not pursued. | – |
-| 7 | Loudspeaker, instrument microphone, controller, Ableton Live, Bach | Violin Concerto in A minor: the mix works, but the sound is far from Bach. Movements should be chosen to suit the piece. | [7.1](../../releases/download/experiment-videos/E7_1.mp4) [7.2](../../releases/download/experiment-videos/E7_2.mp4) [7.3](../../releases/download/experiment-videos/E7_3.mp4) [7.4](../../releases/download/experiment-videos/E7_4.mp4) |
+| 7 | Loudspeaker, instrument microphone, controller, Ableton Live, Bach | Violin Concerto in A minor: the mix works, but the sound is far from Bach. Movements should be chosen to suit the piece. | [7.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_1) [7.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_2) [7.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_3) [7.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_4) |
 | 8 | Loudspeaker, instrument microphone, controller, Ableton Live | Strong reverb becomes a pedal effect if playback is muted while recording. | – |
 
-Two more recordings were made for a presentation in October 2026: [1](../../releases/download/experiment-videos/Presentation_1.mp4), [2](../../releases/download/experiment-videos/Presentation_2.mp4). All videos are working recordings, trimmed and reduced in size. They are stored in the [release *Experiment videos*](../../releases/tag/experiment-videos) to keep the repository small.
+Two more recordings were made for a presentation in October 2026: [1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_1), [2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_2). All videos are working recordings, trimmed and reduced in size. You can watch them all on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) or download larger versions from the [release *Experiment videos*](../../releases/tag/experiment-videos).
 
 **What this means for the thesis.** Rheinberger's experiments need a stable environment, so that differences become visible. In my experiments, little stayed stable apart from the computer, interface and amplifier and the places I worked in. My own aesthetic decisions changed from session to session, and they shaped everything else. Experiment 1 shows this well: at first, the saxophone with only a loudspeaker did not feel like an augmented instrument to me. Later, while preparing a talk, it did.
 
