@@ -1,0 +1,11 @@
+# Ableton Live
+*.asd
+Backup/
+Ableton Project Info/*.cfg
+# OS
+Thumbs.db
+desktop.ini
+Desktop.ini
+.DS_Store
+# Office lock files
+~$*
