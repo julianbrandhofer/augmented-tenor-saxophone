@@ -9,14 +9,15 @@ It consists of three different modules (see below) to allow for artistic explora
 This repo is meant to show what I built and how it works to give a conceptual understanding of the instrument. It is not a step-by-step guide.
 
 **Contents:** 
-[Listen](#listen)
-[Overview](#overview)
-[Background](#background)
-[Hardware](#hardware)
-[Firmware](#firmware)
-[Max and Ableton files](#max-and-ableton-files)
-[Experiments and thesis](#experiments-and-thesis)
-[Known limitations](#known-limitations) · [License](#license)
+[Listen](#listen)  
+[Overview](#overview)  
+[Background](#background)  
+[Hardware](#hardware)  
+[Firmware](#firmware)  
+[Max and Ableton files](#max-and-ableton-files)  
+[Experiments and thesis](#experiments-and-thesis)  
+[Known limitations](#known-limitations)  
+[License](#license)  
 
 | Folder | Contents |
 |---|---|
@@ -29,10 +30,8 @@ This repo is meant to show what I built and how it works to give a conceptual un
 ## Examples
 
 All examples were recorded without post-processing. Everything you hear comes straight out of the instrument.
-
-| All modules | Noise | Reverb | Chords |
-|:---:|:---:|:---:|:---:|
-| [![Video: all modules](docs/media/all-modules.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#all-modules) | [![Video: noise](docs/media/noise.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#noise) | [![Video: reverb](docs/media/reverb.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#reverb) | [![Video: chords](docs/media/chords.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#chords) |
+All Examples and experiments can be found on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/)
+ [![Video: all modules](docs/media/all-modules.jpg)](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#all-modules) 
 
 ## Overview
 
@@ -140,7 +139,8 @@ The following points show parts of the code integral to the instrument's functio
 
 ### Important Parts of Code
 #### 1. Sending MIDI data only when Button is pressed
-Orientation sensors drift, and a saxophonist moves all the time. So the controller does not send absolute angles. Think of a slider: holding button 1 grabs it, moving the saxophone shifts it, and letting go leaves it where it is. You can cue an ensemble with the instrument without changing an effect.
+Movement of the instrumentalist and sensor drift are both reasons why I didn't want to send CC-Data all the time. Instead, relative MIDI-Data is only sent when button 1 is pressed. 
+Think of a slider: holding button 1 grabs it, moving the saxophone shifts it, and letting go leaves it where it is. You can cue an ensemble with the instrument without changing an effect.
 
 ```cpp
 if (b1state) {            // button 1 is held: move the slider
@@ -153,7 +153,7 @@ if (b1state) {            // button 1 is held: move the slider
 This is shown for pitch. Roll and yaw work the same way.
 
 #### 2. Sending Relative-based MIDI data
-One of the most important functions is `getMIDICCValue()`. This function is used to calculate the CC-Value to send when button 1 is pressed.
+One of the most important functions is `getMIDICCValue()`. This function is used to calculate the CC-Values (pitch, tilt and yaw) to send when button 1 is pressed.
 It takes float sensor_data, float current_sensor_value, int last_ccX_value, float cc_range as input parameters. 
 
 | Parameter | Value |
@@ -185,16 +185,15 @@ int getMIDICCValue(float sensor_data, float current_sensor_value, int last_ccX_v
   return constrain(new_cc_value, 0, 127);
 }
 ```
-First the function calculates the relative angle difference `angle_diff`.
-In the second step, `angle_diff` is processed to avoid a zero-crossing (see 3.).
-The third step applies a deadzone. This filters minor movements and can be adjusted in the constants at the top of the code.
-Lastly, the calculated `angle_diff` is mapped to a CC-value. The `cc_range` is halved because it measures the angle from -127 to plus 127 (see 4.). The rounded relative value is added to the last sent cc value.
-Outside of the function, `last_ccX_value` is updated.
+First, the function calculates the relative angle difference `angle_diff`.  
+In the second step, `angle_diff` is processed to avoid a zero-crossing (see 3.).  
+The third step applies a deadzone. This filters minor movements and can be adjusted in the constants at the top of the code.  
+Lastly, the calculated `angle_diff` is mapped to a CC-value. The `cc_range` is halved because it measures the angle from -127 to plus 127 (see 4.). The rounded relative value is added to the last sent cc value.  
+Outside of the function, `last_ccX_value` is updated.  
 
 **Example:** the slider was left at 40. You press button 1 and tilt the saxophone by 5°. With `CC1_RANGE = 25` that adds 50 steps, so the controller sends 90.
 
 #### 3. No jumps at ±180°
-
 The sensor reports angles from −180° to 180°. Turn past the end and the reading jumps to the other side, although the saxophone has barely moved. Without a correction, the MIDI value would jump too.
 
 ```cpp
@@ -215,7 +214,6 @@ A difference of more than 180° means that the reading jumped. Adding or subtrac
 | `angle_diff` after the correction | −350° + 360° = **10°** |
 
 #### 4. Adjustable range
-
 Large movements get in the way of playing, so each axis has its own range. Half of `CC_RANGE` takes a value from 0 to 127:
 
 | Axis | Constant | Movement for 0 → 127 |
@@ -227,7 +225,6 @@ Large movements get in the way of playing, so each axis has its own range. Half 
 You can also limit the range of a mapping in Ableton Live instead of changing the firmware.
 
 #### 5. Pairing mode for MIDI mapping
-
 Moving the saxophone changes all three axes at once, so MIDI mapping in Ableton Live cannot tell which one you mean. While buttons 1 and 5 are held together, the controller sends CC 1, 2, 3 and 4 one after the other, one per second. Select a parameter in mapping mode and wait for the CC you want. Normal operation resumes half a second after both buttons are released.
 
 ### Iterations
@@ -300,18 +297,7 @@ The thesis asks how such an instrument, and the artistic practice around it, can
 
 I explored the finished modules in eight experiments. Each was a session of setting up, playing and listening, documented in a research diary and with audio and video recordings. The order did not follow a strict plan. Some experiments built on the one before, others came from simply wanting to try something.
 
-| # | Setup | What I found | Videos |
-|:---:|---|---|---|
-| 1 | Loudspeaker, Max | Fingerings change the overtones of the loudspeaker sound, especially with noise. Recorded saxophone sounds very natural, for example for playing a canon with yourself. | [1.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_1) [1.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_2) [1.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_3) [1.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E1_4) |
-| 2 | Loudspeaker, instrument microphone, Max | A delay sounds like natural reverb and feels great to play, but feedback is hard to control. Filters help. | [2.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_1) [2.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_2) [2.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_3) [2.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E2_4) |
-| 3 | Loudspeaker, contact microphone, Max | Feedback is much easier to control, but the sound is less natural. | – |
-| 4 | Loudspeaker, instrument microphone, controller, Max | Motion control works, with smaller angles than expected. Controlling only volume is boring. Angle jumps had to be fixed in the firmware. | – |
-| 5 | All modules, Ableton Live | Trying out ideas is much faster. The controller needs a pairing mode. | [5.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_1) [5.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_2) [5.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_3) [5.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_4) [5.5](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_5) [5.6](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E5_6) |
-| 6 | Loudspeaker, instrument microphone, in-ear monitor | With in-ear monitoring, the recording and my own playing are hard to tell apart. Not pursued. | – |
-| 7 | Loudspeaker, instrument microphone, controller, Ableton Live, Bach | Violin Concerto in A minor: the mix works, but the sound is far from Bach. Movements should be chosen to suit the piece. | [7.1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_1) [7.2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_2) [7.3](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_3) [7.4](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#E7_4) |
-| 8 | Loudspeaker, instrument microphone, controller, Ableton Live | Strong reverb becomes a pedal effect if playback is muted while recording. | – |
-
-Two more recordings were made for a presentation in October 2026: [1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_1), [2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_2). All videos are working recordings, trimmed and reduced in size. You can watch them all on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/) or download larger versions from the [release *Experiment videos*](../../releases/tag/experiment-videos).
+The recordings made during the experimentation process, as well as two more recordings made for a presentation in October 2026: [1](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_1), [2](https://julianbrandhofer.github.io/augmented-tenor-saxophone/#Presentation_2) can be watched on the [video page](https://julianbrandhofer.github.io/augmented-tenor-saxophone/). All videos are working recordings, trimmed and reduced in size. Download larger versions from the [release *Experiment videos*](../../releases/tag/experiment-videos).
 
 ## License
 
